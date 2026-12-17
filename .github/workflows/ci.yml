@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release -warnaserror
+      - run: dotnet test --no-build -c Release --logger "trx;LogFileName=results.trx" --collect:"XPlat Code Coverage"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: tests/**/TestResults/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t carbon-factors-api .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8080:8080 --name api carbon-factors-api
+          for i in $(seq 1 20); do curl -fs localhost:8080/health && break; sleep 1; done
+          curl -fs -X POST localhost:8080/api/v1/calculate/combustion \
+            -H 'Content-Type: application/json' \
+            -d '{"fuel":"natural-gas","amount":100,"unit":"GJ","gwp":"AR6"}' | tee /dev/stderr | grep -q totalCo2eTonnes

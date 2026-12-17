@@ -1,0 +1,44 @@
+{
+  "dataset": "carbon-factors",
+  "version": "2026.12",
+  "sources": [
+    {
+      "id": "IPCC2006-V2",
+      "title": "2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 2: Energy",
+      "tables": "Table 1.2 (default NCV), Table 1.4 (default CO2 EF), Table 2.2 (stationary combustion CH4/N2O, energy industries)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+    },
+    {
+      "id": "IPCC-AR",
+      "title": "IPCC Assessment Reports — 100-year Global Warming Potentials (AR4 WG1 Table 2.14, AR5 WG1 Table 8.A.1, AR6 WG1 Table 7.SM.7)",
+      "url": "https://www.ipcc.ch/"
+    }
+  ],
+  "fuels": [
+    { "code": "crude-oil",          "name": "Crude oil",                     "nameKo": "원유",              "category": "liquid",  "ncv": 42.3, "co2": 73300,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "motor-gasoline",     "name": "Motor gasoline",                "nameKo": "휘발유",            "category": "liquid",  "ncv": 44.3, "co2": 69300,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "aviation-gasoline",  "name": "Aviation gasoline",             "nameKo": "항공 가솔린",       "category": "liquid",  "ncv": 44.3, "co2": 70000,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "jet-kerosene",       "name": "Jet kerosene",                  "nameKo": "항공유(제트 등유)", "category": "liquid",  "ncv": 44.1, "co2": 71500,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "other-kerosene",     "name": "Other kerosene",                "nameKo": "등유",              "category": "liquid",  "ncv": 43.8, "co2": 71900,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "gas-diesel-oil",     "name": "Gas / diesel oil",              "nameKo": "경유",              "category": "liquid",  "ncv": 43.0, "co2": 74100,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "residual-fuel-oil",  "name": "Residual fuel oil",             "nameKo": "중유(벙커C)",       "category": "liquid",  "ncv": 40.4, "co2": 77400,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "lpg",                "name": "Liquefied petroleum gases",     "nameKo": "LPG",               "category": "liquid",  "ncv": 47.3, "co2": 63100,  "ch4": 1,  "n2o": 0.1, "biogenic": false },
+    { "code": "naphtha",            "name": "Naphtha",                       "nameKo": "나프타",            "category": "liquid",  "ncv": 44.5, "co2": 73300,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "petroleum-coke",     "name": "Petroleum coke",                "nameKo": "석유 코크스",       "category": "liquid",  "ncv": 32.5, "co2": 97500,  "ch4": 3,  "n2o": 0.6, "biogenic": false },
+    { "code": "anthracite",         "name": "Anthracite",                    "nameKo": "무연탄",            "category": "solid",   "ncv": 26.7, "co2": 98300,  "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "coking-coal",        "name": "Coking coal",                   "nameKo": "원료탄(코크스용)",  "category": "solid",   "ncv": 28.2, "co2": 94600,  "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "bituminous-coal",    "name": "Other bituminous coal",         "nameKo": "유연탄",            "category": "solid",   "ncv": 25.8, "co2": 94600,  "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "sub-bituminous-coal","name": "Sub-bituminous coal",           "nameKo": "아역청탄",          "category": "solid",   "ncv": 18.9, "co2": 96100,  "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "lignite",            "name": "Lignite",                       "nameKo": "갈탄",              "category": "solid",   "ncv": 11.9, "co2": 101000, "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "coke-oven-coke",     "name": "Coke oven coke / lignite coke", "nameKo": "코크스",            "category": "solid",   "ncv": 28.2, "co2": 107000, "ch4": 1,  "n2o": 1.5, "biogenic": false },
+    { "code": "natural-gas",        "name": "Natural gas",                   "nameKo": "천연가스(LNG)",     "category": "gas",     "ncv": 48.0, "co2": 56100,  "ch4": 1,  "n2o": 0.1, "biogenic": false },
+    { "code": "ethane",             "name": "Ethane",                        "nameKo": "에탄",              "category": "gas",     "ncv": 46.4, "co2": 61600,  "ch4": 1,  "n2o": 0.1, "biogenic": false },
+    { "code": "wood",               "name": "Wood / wood waste",             "nameKo": "목재·목재 폐기물",  "category": "biomass", "ncv": 15.6, "co2": 112000, "ch4": 30, "n2o": 4,   "biogenic": true },
+    { "code": "msw-non-biomass",    "name": "Municipal wastes (non-biomass fraction)", "nameKo": "생활폐기물(비바이오매스분)", "category": "waste", "ncv": 10.0, "co2": 91700, "ch4": 30, "n2o": 4, "biogenic": false }
+  ],
+  "gwp": {
+    "AR4": { "CO2": 1, "CH4": 25,   "N2O": 298, "HFC-32": 675, "HFC-125": 3500, "HFC-134a": 1430, "R-410A": 2088, "SF6": 22800, "NF3": 17200 },
+    "AR5": { "CO2": 1, "CH4": 28,   "N2O": 265, "HFC-32": 677, "HFC-125": 3170, "HFC-134a": 1300, "R-410A": 1924, "SF6": 23500, "NF3": 16100 },
+    "AR6": { "CO2": 1, "CH4": 29.8, "N2O": 273, "HFC-32": 771, "HFC-125": 3740, "HFC-134a": 1530, "R-410A": 2256, "SF6": 25200, "NF3": 17400 }
+  }
+}
